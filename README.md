@@ -1,8 +1,8 @@
 # NovaLink · Windows için uzaktan destek ve sunucu erişimi
 
-**0.2.0 Beta** · Sabit sunucu ID’si · Windows hesabıyla giriş · Tek kullanımlık destek daveti
+**0.2.1 Beta** · Sabit sunucu ID’si · Windows hesabıyla giriş · Tek kullanımlık destek daveti
 
-[**Windows x64 indir**](https://github.com/kscfatih/NovaLink-Desktop/releases/download/v0.2.0-beta/NovaLink-0.2.0-win-x64.zip) · [Windows x86 indir](https://github.com/kscfatih/NovaLink-Desktop/releases/download/v0.2.0-beta/NovaLink-0.2.0-win-x86.zip) · [Windows ARM64 indir](https://github.com/kscfatih/NovaLink-Desktop/releases/download/v0.2.0-beta/NovaLink-0.2.0-win-arm64.zip)
+[**Windows x64 indir**](https://github.com/kscfatih/NovaLink-Desktop/releases/download/v0.2.1-beta/NovaLink-0.2.1-win-x64.zip) · [Windows x86 indir](https://github.com/kscfatih/NovaLink-Desktop/releases/download/v0.2.1-beta/NovaLink-0.2.1-win-x86.zip) · [Windows ARM64 indir](https://github.com/kscfatih/NovaLink-Desktop/releases/download/v0.2.1-beta/NovaLink-0.2.1-win-arm64.zip)
 
 ![Sunucularım sekmesi ve örnek kayıtlar](NovaLink.png)
 
@@ -51,12 +51,12 @@ RDP, sunucu ilkelerine göre ayrı bir Windows oturumu açabilir veya daha önce
 
 - Kontrol izni verdiğiniz kişi açık hesaplarınıza ve dosyalarınıza erişebilir, ayarları değiştirebilir. Klavye, başka bir monitörde odakta olan pencereyi de etkileyebilir. Oturumu başından sonuna kadar takip edin. Parola veya doğrulama kodu girmeden önce bağlantıyı kapatın.
 - Destek modunda NovaLink Windows hizmeti kurmaz. Oturum açma ekranı, kilitli masaüstü, UAC güvenli masaüstü, Server Core ve gözetimsiz erişim desteklenmez. Yönetici yetkisiyle çalışan pencerelere giriş iletilemeyebilir. Sunucuda etkin, kilidi açık, grafik arayüzlü bir kullanıcı oturumu ve o oturumda onay verecek kişi gerekir.
-- Bu beta kod imzası taşımaz. Windows yayımlayıcıyı doğrulayamayabilir. Güvenlik denetimlerini devre dışı bırakmayın. [Sürüm sayfasındaki](https://github.com/kscfatih/NovaLink-Desktop/releases/tag/v0.2.0-beta) SHA-256 değerini indirdiğiniz ZIP ile karşılaştırın. PowerShell örneği `Get-FileHash .\NovaLink-0.2.0-win-x64.zip -Algorithm SHA256`. Değerler farklıysa dosyayı açmayın.
+- Bu beta kod imzası taşımaz. Windows yayımlayıcıyı doğrulayamayabilir. Güvenlik denetimlerini devre dışı bırakmayın. [Sürüm sayfasındaki](https://github.com/kscfatih/NovaLink-Desktop/releases/tag/v0.2.1-beta) SHA-256 değerini indirdiğiniz ZIP ile karşılaştırın. PowerShell örneği `Get-FileHash .\NovaLink-0.2.1-win-x64.zip -Algorithm SHA256`. Değerler farklıysa dosyayı açmayın.
 - Uygulama bağımsız güvenlik denetiminden geçmedi. İlk denemeyi hassas bilgi içermeyen bir ortamda yapın. Güncellemeler elle indirilir.
 
 ## Bağlantı ve gizlilik
 
-Destek modunda NovaLink, internet üzerinden eşleştirme için [PeerJS Cloud](https://peerjs.com/server/getting-started) hizmetini, ağ adresi keşfi için Google STUN hizmetini kullanır. Bu hizmetler IP adresi ve bağlantı zamanları gibi ağ bilgilerini görebilir. Eşleştirme mesajlarının oturum açıklamaları davet kodundan türetilen anahtarla AES-GCM kullanılarak şifrelenir. Görüntü ve kontrol olayları [WebRTC](https://www.rfc-editor.org/rfc/rfc8833.html) üzerinden şifreli iletilir. Doğrudan bağlantıda diğer katılımcı ağ adresinizi öğrenebilir.
+Destek modunda NovaLink, internet üzerinden eşleştirme için [PeerJS Cloud](https://peerjs.com/server/getting-started) hizmetini, ağ adresi keşfi için Google STUN hizmetini kullanır. Bu hizmetler IP adresi ve bağlantı zamanları gibi ağ bilgilerini görebilir. 0.2.1 sürümünden itibaren oturum açıklamaları PeerJS’in kabul ettiği standart biçimde, şifrelenmeden iletilir. PeerJS bu açıklamalardaki ağ adreslerini görebilir. İki taraf davet kodundan türetilen anahtarla (AES-GCM) birbirini doğrular. Açıklama yolda değiştirilirse bağlantı kurulmaz. Görüntü ve kontrol olayları [WebRTC](https://www.rfc-editor.org/rfc/rfc8833.html) üzerinden şifreli iletilir. Doğrudan bağlantıda diğer katılımcı ağ adresinizi öğrenebilir.
 
 NovaLink ekran görüntülerini dosyaya kaydetmez. Karşı taraf kendi cihazında kayıt yapabilir. Kopyaladığınız davet kodu Windows panosunda veya pano geçmişinde kalabilir. WebView2 profil dosyaları kullanıcı hesabının yerel uygulama verisi dizininde saklanır.
 
@@ -64,6 +64,7 @@ NovaLink ekran görüntülerini dosyaya kaydetmez. Karşı taraf kendi cihazınd
 
 | Durum | Yapılacak işlem |
 | --- | --- |
+| “Eşleştirme sunucusuna ulaşılamadı” (0.2.0) | PeerJS 0.2.0’ın mesaj biçimini artık kabul etmiyor. İki cihazda da 0.2.1 sürümünü kullanın. 0.2.0 ile 0.2.1 birbirine bağlanamaz. |
 | Kod bulunamıyor | İki cihazın çevrimiçi olduğunu doğrulayın. Yeni bir davet oluşturun ve kodu tümüyle kopyalayın. |
 | Onaydan sonra bağlantı kurulamıyor | Bazı şirket ağları ve NAT türleri doğrudan bağlantıyı engeller. [TURN](https://webrtc.org/getting-started/turn-server) gerekebilir. Ayarlar bölümünde güvenilir bir sunucunun adresini, kullanıcı adını ve parolasını iki cihaza girin. Örnek adres `turns:turn.example.com:5349`. TURN hesabı pakete dahil değildir ve ek ücret gerektirebilir. Uygulama kapatıldığında girilen bilgiler korunmaz. |
 | Ekran seçilemiyor veya siyah | WebView2 Runtime’ı güncelleyin. Kilidi açık, etkin masaüstünde deneyin. Sunucu ilkeleri veya sonlandırılmış RDP oturumu ekran paylaşımını engelleyebilir. |
@@ -72,6 +73,8 @@ NovaLink ekran görüntülerini dosyaya kaydetmez. Karşı taraf kendi cihazınd
 | Acil çıkış kısayolu kullanılamıyor | Başka bir uygulama Ctrl + Alt + F12 kısayolunu kullanıyorsa paylaşım başlamaz. Çakışmayı giderip yeni davet oluşturun. |
 
 ## Test kapsamı
+
+Sürüm 0.2.1’de yeni eşleştirme biçimi, aynı bilgisayardaki iki uygulama örneğiyle internet üzerinden sınandı. Bağlantı, doğrulama numaraları, sentetik görüntü ve kontrol izninin açılıp kapanması çalıştı. Windows Server ve iki ayrı bilgisayar denenmedi.
 
 Sürüm 0.2.0 için Windows 11’de sunucu kaydı oluşturma, adres düzenleme, silme, kart aktarma, ID çakışması, yeniden açma ve Windows istemcisine verilecek bağlantı parametreleri test edildi. Bu testte istemciyi çalıştırmak yerine parametreler kaydedildi. Gerçek bir sunucuda oturum açma ve VPN üzerinden erişim henüz denenmedi.
 
